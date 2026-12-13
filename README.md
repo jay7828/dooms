@@ -3,6 +3,8 @@
 An inference engine for Apple Silicon that runs language, speech (Whisper, Kokoro text to speech), vision-language and vision-language-action models from C++,
 C and Python, on the GPU (Metal) and the Neural Engine (Core ML).
 
+Built by [Jayesh Sharma](https://www.jayeshsharma.me). How it was built: [How I built dooms.cpp](https://www.jayeshsharma.me/writing/how-i-built-dooms-cpp).
+
 ![dooms-cli on an M1 Pro: Whisper large-v3-turbo transcribes 29.4 s of speech in 1.2 s, Kokoro speaks 2.8 s in 158 ms, Qwen2.5-0.5B (4-bit) answers a short question at 307 tokens/s](site/demo.gif)
 
 *Real output of the 0.6.1 release on an M1 Pro (warm runs). The LLM answers a 19-token question here, so it decodes faster (307 tokens/s) than in the
@@ -150,6 +152,10 @@ The first configure fetches llama.cpp (pinned in `CMakeLists.txt`).
 The engine's own Metal kernels run llama/Qwen2 text models in f16 and the convolutional graphs; Core ML runners serve the vision towers and SmolVLA on the
 Neural Engine; llama.cpp runs every other GGUF (other architectures, quantized files). The prompt kernels borrow the structure of llama.cpp's Metal matmul
 (MIT). Not included: training, non-Apple platforms, and the hand-mesh models (see `NOTICE`).
+
+## Author
+
+[Jayesh Sharma](https://www.jayeshsharma.me) ([GitHub](https://github.com/jay7828), [LinkedIn](https://www.linkedin.com/in/jayesh-sharma-704283251/)).
 
 ## Licence
 Apache-2.0 (`LICENSE`). Third-party software and model licences: `NOTICE`.
